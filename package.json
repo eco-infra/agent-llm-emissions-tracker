@@ -1,0 +1,32 @@
+{
+  "name": "agent-llm-emissions-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo of agent and AI system integrations for @eco-infra/light-llm-emissions-calculation-engine",
+  "license": "ISC",
+  "author": "Eco-Infra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eco-infra/agent-llm-emissions-tracker.git"
+  },
+  "homepage": "https://github.com/eco-infra/agent-llm-emissions-tracker#readme",
+  "bugs": {
+    "url": "https://github.com/eco-infra/agent-llm-emissions-tracker/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.14.4",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

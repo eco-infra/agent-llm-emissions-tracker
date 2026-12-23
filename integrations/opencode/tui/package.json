@@ -1,0 +1,75 @@
+{
+  "name": "@eco-infra/opencode-tui-emissions",
+  "version": "0.1.0",
+  "description": "OpenCode TUI integration for @eco-infra/light-llm-emissions-calculation-engine",
+  "license": "ISC",
+  "author": "Eco-Infra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eco-infra/agent-llm-emissions-tracker.git",
+    "directory": "integrations/opencode/tui"
+  },
+  "homepage": "https://github.com/eco-infra/agent-llm-emissions-tracker/tree/main/integrations/opencode/tui#readme",
+  "bugs": {
+    "url": "https://github.com/eco-infra/agent-llm-emissions-tracker/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./tui": {
+      "types": "./dist/tui.d.ts",
+      "import": "./dist/tui.js"
+    },
+    "./core": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "pnpm clean && tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && node --test tests/*.test.ts",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "@eco-infra/light-llm-emissions-calculation-engine": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.6.0",
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    },
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.6.7",
+    "@opentui/core": "^0.9.18",
+    "@opentui/solid": "^0.9.18",
+    "solid-js": "^1.9.17"
+  }
+}
