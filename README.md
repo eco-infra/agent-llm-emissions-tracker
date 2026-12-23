@@ -7,7 +7,9 @@ Monorepo of agent and AI system integrations powered by [`@eco-infra/light-llm-e
 
 ## Integrations
 
-- [`@eco-infra/opencode-tui-emissions-tracker`](./integrations/opencode/tui) — OpenCode V2 TUI sidebar widget and `ctrl+e` breakdown command.
+| Integration | Package | Install / Docs |
+| --- | --- | --- |
+| OpenCode V2 TUI | `@eco-infra/opencode-tui-emissions-tracker` | `opencode plugin add @eco-infra/opencode-tui-emissions-tracker` ([README](./integrations/opencode/tui/README.md)) |
 
 ## Structure
 
