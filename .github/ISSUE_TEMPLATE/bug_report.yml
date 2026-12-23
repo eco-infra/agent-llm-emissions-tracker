@@ -7,7 +7,7 @@ body:
     id: package
     attributes:
       label: Affected Integration / Package
-      description: e.g. @eco-infra/opencode-tui-emissions
+      description: e.g. @eco-infra/opencode-tui-emissions-tracker
     validations:
       required: true
   - type: textarea

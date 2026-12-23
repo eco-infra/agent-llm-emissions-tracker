@@ -1,4 +1,4 @@
-# @eco-infra/opencode-tui-emissions
+# @eco-infra/opencode-tui-emissions-tracker
 
 OpenCode TUI integration for [`@eco-infra/light-llm-emissions-calculation-engine`](https://github.com/eco-infra/light-llm-emissions-calculation-engine).
 

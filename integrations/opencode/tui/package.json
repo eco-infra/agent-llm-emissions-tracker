@@ -1,5 +1,5 @@
 {
-  "name": "@eco-infra/opencode-tui-emissions",
+  "name": "@eco-infra/opencode-tui-emissions-tracker",
   "version": "0.1.0",
   "description": "OpenCode TUI integration for @eco-infra/light-llm-emissions-calculation-engine",
   "license": "ISC",
