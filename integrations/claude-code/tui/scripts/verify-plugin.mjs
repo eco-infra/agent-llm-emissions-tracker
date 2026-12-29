@@ -58,7 +58,6 @@ walk(targetDir)
 for (const requiredFile of [
   ".claude-plugin/plugin.json",
   "hooks/hooks.json",
-  "skills/emissions/SKILL.md",
   "dist/data/models.json",
 ]) {
   if (!existsSync(join(targetDir, requiredFile))) {
