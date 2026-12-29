@@ -4,7 +4,7 @@ Claude Code TUI integration for [`@eco-infra/light-llm-emissions-calculation-eng
 
 ## Features
 
-- **Standard Claude Code Plugin Layout (`.claude-plugin/plugin.json`):** Bundles lifecycle hooks (`hooks/hooks.json`) and a `/eco-infra-emissions-tracker:emissions` skill (`skills/emissions/SKILL.md`).
+- **Standard Claude Code Plugin Layout (`.claude-plugin/plugin.json`):** Bundles lifecycle hooks (`hooks/hooks.json`).
 - **Lifecycle Hooks (`hooks/hooks.json`):** Captures `SessionStart`, `PostToolUse`, `Stop`, and `SessionEnd` events, extracting `assistant` token usage from Claude Code's session JSONL (`transcript_path`).
 - **Live Terminal Status Line:** Displays cumulative emissions in the Eco-Infra compact format (`CO2e: 0.33 g (0.70 Wh) | 1 call`).
 - **Session Persistence & Concurrency Safety:** Stores per-session tracking records under `~/.claude/eco-infra-emissions/sessions/` using advisory file locking and atomic writes.
@@ -35,7 +35,7 @@ npx @eco-infra/claude-code-tui-emissions-tracker doctor
    ```text
    CO2e: 0.33 g (0.70 Wh) | 1 call
    ```
-2. **View session reports:** Retrieve the latest or a specific session's breakdown at any time via CLI or via `/eco-infra-emissions-tracker:emissions` inside Claude Code:
+2. **View session reports:** Retrieve the latest or a specific session's breakdown at any time via CLI:
    ```bash
    claude-eco-infra report
    claude-eco-infra report <sessionId>

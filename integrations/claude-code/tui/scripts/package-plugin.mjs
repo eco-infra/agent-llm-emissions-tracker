@@ -13,7 +13,7 @@ for (const file of ["package.json", "README.md"]) {
   cpSync(resolve(pkgRoot, file), resolve(outDir, file), { dereference: true })
 }
 
-for (const dir of [".claude-plugin", "hooks", "skills"]) {
+for (const dir of [".claude-plugin", "hooks"]) {
   cpSync(resolve(pkgRoot, dir), resolve(outDir, dir), { recursive: true, dereference: true })
 }
 
