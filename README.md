@@ -10,6 +10,7 @@ Monorepo of agent and AI system integrations powered by [`@eco-infra/light-llm-e
 | Integration | Package | Install / Docs |
 | --- | --- | --- |
 | OpenCode V2 TUI | `@eco-infra/opencode-tui-emissions-tracker` | `opencode plugin add @eco-infra/opencode-tui-emissions-tracker` ([README](./integrations/opencode/tui/README.md)) |
+| Google Antigravity CLI (`agy`) | `@eco-infra/agy-cli-emissions-tracker` | `agy plugin install ./integrations/agy/cli` ([README](./integrations/agy/cli/README.md)) |
 
 ## Structure
 
@@ -17,6 +18,8 @@ Monorepo of agent and AI system integrations powered by [`@eco-infra/light-llm-e
 .
 ├── .github/              # Issue templates, PR template, CI & npm publish workflows
 ├── integrations/
+│   ├── agy/
+│   │   └── cli/          # Google Antigravity CLI emissions tracking integration
 │   └── opencode/
 │       └── tui/          # OpenCode TUI emissions tracking integration
 ├── packages/             # Shared internal utilities (as needed)

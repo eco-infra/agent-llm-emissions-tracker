@@ -1,0 +1,13 @@
+{
+  "name": "eco-infra-emissions-tracker",
+  "version": "0.1.0",
+  "description": "Google Antigravity CLI (agy) LLM emissions and energy tracker powered by Eco-Infra.",
+  "author": {
+    "name": "Eco-Infra"
+  },
+  "homepage": "https://github.com/eco-infra/agent-llm-emissions-tracker/tree/main/integrations/agy/cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eco-infra/agent-llm-emissions-tracker.git"
+  }
+}
