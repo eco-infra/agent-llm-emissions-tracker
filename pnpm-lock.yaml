@@ -25,6 +25,19 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
 
+  integrations/claude-code/tui:
+    dependencies:
+      '@eco-infra/light-llm-emissions-calculation-engine':
+        specifier: ^0.1.0
+        version: 0.1.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.5
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+
   integrations/opencode/tui:
     dependencies:
       '@eco-infra/light-llm-emissions-calculation-engine':

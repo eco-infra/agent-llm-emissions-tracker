@@ -1,0 +1,64 @@
+{
+  "name": "@eco-infra/claude-code-tui-emissions-tracker",
+  "version": "0.1.0",
+  "description": "Claude Code TUI integration for @eco-infra/light-llm-emissions-calculation-engine",
+  "license": "ISC",
+  "author": "Eco-Infra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eco-infra/agent-llm-emissions-tracker.git",
+    "directory": "integrations/claude-code/tui"
+  },
+  "homepage": "https://github.com/eco-infra/agent-llm-emissions-tracker/tree/main/integrations/claude-code/tui#readme",
+  "bugs": {
+    "url": "https://github.com/eco-infra/agent-llm-emissions-tracker/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./statusline": {
+      "types": "./dist/statusline/index.d.ts",
+      "import": "./dist/statusline/index.js"
+    }
+  },
+  "bin": {
+    "claude-eco-infra": "./dist/cli.js",
+    "eco-claude-emissions": "./dist/cli.js",
+    "eco-claude-statusline": "./dist/statusline/index.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    ".claude-plugin",
+    "hooks",
+    "skills",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "rm -rf dist data dist-plugin",
+    "build": "pnpm clean && tsc && node scripts/bundle.mjs",
+    "package": "pnpm build && node scripts/package-plugin.mjs && node scripts/verify-plugin.mjs",
+    "verify:plugin": "node scripts/verify-plugin.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && node --test tests/*.test.ts",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "@eco-infra/light-llm-emissions-calculation-engine": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2"
+  }
+}
