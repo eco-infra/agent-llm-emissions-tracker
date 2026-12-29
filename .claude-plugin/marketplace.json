@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eco-infra",
+  "owner": {
+    "name": "Eco-Infra"
+  },
+  "plugins": [
+    {
+      "name": "eco-infra-emissions-tracker",
+      "description": "Claude Code TUI LLM emissions and energy tracker powered by Eco-Infra.",
+      "source": {
+        "source": "npm",
+        "package": "@eco-infra/claude-code-tui-emissions-tracker"
+      }
+    }
+  ]
+}

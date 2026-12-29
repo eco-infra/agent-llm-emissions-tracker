@@ -11,12 +11,13 @@ Monorepo of agent and AI system integrations powered by [`@eco-infra/light-llm-e
 | --- | --- | --- |
 | OpenCode V2 TUI | `@eco-infra/opencode-tui-emissions-tracker` | `opencode plugin add @eco-infra/opencode-tui-emissions-tracker` ([README](./integrations/opencode/tui/README.md)) |
 | Google Antigravity CLI (`agy`) | `@eco-infra/agy-cli-emissions-tracker` | `npm install -g @eco-infra/agy-cli-emissions-tracker && agy plugin install "$(npm root -g)/@eco-infra/agy-cli-emissions-tracker" && agy-eco-infra statusline-install` ([README](./integrations/agy/cli/README.md)) |
-| Claude Code TUI (`claude`) | `@eco-infra/claude-code-tui-emissions-tracker` | `npm install -g @eco-infra/claude-code-tui-emissions-tracker && claude --plugin-dir "$(npm root -g)/@eco-infra/claude-code-tui-emissions-tracker"` ([README](./integrations/claude-code/tui/README.md)) |
+| Claude Code TUI (`claude`) | `@eco-infra/claude-code-tui-emissions-tracker` | `claude plugin install eco-infra-emissions-tracker --marketplace eco-infra/agent-llm-emissions-tracker` ([README](./integrations/claude-code/tui/README.md)) |
 
 ## Structure
 
 ```text
 .
+├── .claude-plugin/       # Claude Code marketplace manifest (npm plugin catalog)
 ├── .github/              # Issue templates, PR template, CI & npm publish workflows
 ├── integrations/
 │   ├── agy/

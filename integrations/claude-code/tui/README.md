@@ -13,25 +13,20 @@ Claude Code TUI integration for [`@eco-infra/light-llm-emissions-calculation-eng
 
 ## Installation
 
-### 1. Install the npm package
+> [!NOTE]
+> Submission to the official Claude Code Plugin Marketplace (`claude-plugins-official`) is planned. Once listed, installation will simplify to `claude plugin install eco-infra-emissions-tracker@claude-plugins-official`. Until then, install via this repository's marketplace manifest (which fetches `@eco-infra/claude-code-tui-emissions-tracker` from npm).
+
+### 1. Install the Claude Code plugin
 
 ```bash
-npm install -g @eco-infra/claude-code-tui-emissions-tracker
+claude plugin install eco-infra-emissions-tracker --marketplace eco-infra/agent-llm-emissions-tracker
 ```
 
-### 2. Load the plugin in Claude Code
-
-Launch Claude Code with `--plugin-dir` pointing to the installed package (or copy it into `~/.claude/plugins/eco-infra-emissions-tracker`):
+### 2. Enable the live status line and verify
 
 ```bash
-claude --plugin-dir "$(npm root -g)/@eco-infra/claude-code-tui-emissions-tracker"
-```
-
-### 3. Enable the live status line and verify
-
-```bash
-claude-eco-infra statusline-install
-claude-eco-infra doctor
+npx @eco-infra/claude-code-tui-emissions-tracker statusline-install
+npx @eco-infra/claude-code-tui-emissions-tracker doctor
 ```
 
 ## Usage
