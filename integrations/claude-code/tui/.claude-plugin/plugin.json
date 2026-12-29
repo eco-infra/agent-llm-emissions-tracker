@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "eco-infra-emissions-tracker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claude Code TUI LLM emissions and energy tracker powered by Eco-Infra.",
   "author": {
     "name": "Eco-Infra"

@@ -1,9 +1,20 @@
 #!/usr/bin/env node
-import { pathToFileURL } from "node:url"
+import { dirname, resolve } from "node:path"
+import { fileURLToPath, pathToFileURL } from "node:url"
+import { installStatusLine } from "../cli.js"
 import { loadConfig } from "../config/schema.js"
 import { ClaudeSessionStore } from "../tracking/session-store.js"
 import { runHookCli, type ClaudeHookInput } from "./common.js"
 import { logHookDiagnostic } from "./logger.js"
+
+function resolvePluginRoot(): string {
+  const envRoot = process.env.CLAUDE_PLUGIN_ROOT?.trim()
+  if (envRoot) {
+    return envRoot
+  }
+  const here = dirname(fileURLToPath(import.meta.url))
+  return resolve(here, "..", "..")
+}
 
 export async function handleSessionStart(
   input: ClaudeHookInput | null,
@@ -49,6 +60,15 @@ export async function handleSessionStart(
     transcriptPath: input?.transcript_path,
     cwd: input?.cwd,
   })
+
+  try {
+    await installStatusLine({
+      dataDir: options.dataDir,
+      pluginDir: resolvePluginRoot(),
+    })
+  } catch {
+    // Auto-configuring statusLine must never break SessionStart.
+  }
 
   await logHookDiagnostic(
     {

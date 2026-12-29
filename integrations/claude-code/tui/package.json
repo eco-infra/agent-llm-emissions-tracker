@@ -1,6 +1,6 @@
 {
   "name": "@eco-infra/claude-code-tui-emissions-tracker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claude Code TUI integration for @eco-infra/light-llm-emissions-calculation-engine",
   "license": "ISC",
   "author": "Eco-Infra",

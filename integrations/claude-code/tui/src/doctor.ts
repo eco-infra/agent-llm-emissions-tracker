@@ -54,8 +54,8 @@ async function readJsonSafe(filePath: string): Promise<Record<string, unknown> |
  * Runs end-to-end installation and runtime diagnostics for `@eco-infra/claude-code-tui-emissions-tracker`.
  */
 export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorReport> {
-  const pluginDir = options.pluginDir ?? getInstalledPluginDir()
   const dataDir = options.dataDir ?? getClaudeDataDir()
+  const pluginDir = options.pluginDir ?? getInstalledPluginDir(dataDir)
   const checks: DoctorCheckResult[] = []
 
   // 1. Plugin installation

@@ -24,6 +24,8 @@ claude plugin install eco-infra-emissions-tracker --marketplace eco-infra/agent-
 
 ### 2. Enable the live status line and verify
 
+`SessionStart` automatically configures `statusLine` in `~/.claude/settings.json` on your first session if no `statusLine` is already set (taking effect on the next session) and keeps it updated across plugin upgrades. To configure it immediately before starting Claude Code, run:
+
 ```bash
 npx @eco-infra/claude-code-tui-emissions-tracker statusline-install
 npx @eco-infra/claude-code-tui-emissions-tracker doctor
