@@ -39,7 +39,6 @@
     "data",
     ".claude-plugin",
     "hooks",
-    "skills",
     "README.md"
   ],
   "engines": {
