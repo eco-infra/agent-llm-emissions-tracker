@@ -14,16 +14,38 @@ Tested against `agy` CLI `1.6.5` plugin validation (`agy plugin validate --stric
 
 ## Installation
 
-### Via npm
+> [!NOTE]
+> Antigravity Plugin Marketplace listing is planned. Until then, install via npm.
 
-Install `@eco-infra/agy-cli-emissions-tracker` globally, register the plugin with Antigravity CLI, and enable the status line:
+### 1. Install the npm package and register the `agy` plugin
 
 ```bash
 npm install -g @eco-infra/agy-cli-emissions-tracker
 agy plugin install "$(npm root -g)/@eco-infra/agy-cli-emissions-tracker"
+```
+
+### 2. Enable the live status line and verify
+
+```bash
 agy-eco-infra statusline-install
 agy-eco-infra doctor
 ```
+
+## Usage
+
+1. **Start a fresh `agy` session:** Run `agy` as usual. Once the plugin and status line are configured, emissions are tracked automatically on every model invocation and displayed live in the Antigravity CLI status line:
+   ```text
+   CO2e: 0.33 g (0.69 Wh) | 1 call
+   ```
+   *(If you already had an `agy` TUI session open before running `statusline-install`, start a new session for `settings.json` changes to take effect.)*
+2. **View session reports:** Retrieve the latest or a specific conversation's breakdown at any time:
+   ```bash
+   agy-eco-infra report
+   agy-eco-infra report <conversationId>
+   agy-eco-infra report --compact
+   agy-eco-infra report --json
+   ```
+3. **Check health:** Run `agy-eco-infra doctor` if the status line does not appear or you want to verify hook registration and session storage.
 
 ### Local Development (Monorepo)
 
@@ -108,27 +130,30 @@ Create `~/.gemini/antigravity-cli/eco-infra-emissions.json` (all fields are opti
 Because Antigravity lifecycle hooks communicate via strict `stdout` JSON (and arbitrary hook `stdout` is rejected by protojson), the `Stop` hook persists the completed session summary and updates the status line (`done`). Retrieve the full report at any time with:
 
 ```bash
-# Detailed box report for the latest session
-node ./integrations/agy/cli/dist/cli.js report
+# Detailed breakdown for the latest session
+agy-eco-infra report
 
 # Specific conversation ID, compact mode, or JSON
-node ./integrations/agy/cli/dist/cli.js report <conversationId>
-node ./integrations/agy/cli/dist/cli.js report --compact
-node ./integrations/agy/cli/dist/cli.js report --json
+agy-eco-infra report <conversationId>
+agy-eco-infra report --compact
+agy-eco-infra report --json
 ```
 
 ## Troubleshooting
 
-- **Status line shows `0.00 g`:** Verify the plugin is enabled with `agy plugin list` and that `hooks.json` is at the plugin root.
+- **Status line shows `0.00 g`:** Verify the plugin is enabled with `agy plugin list` and run `agy-eco-infra doctor` to confirm `hooks.json` and `settings.json` are wired up.
 - **No session found for `report`:** Ensure `tracking.enabled` and `tracking.persistSessions` are `true` and that at least one model invocation completed.
-- **Plugin validation:** Run `agy plugin validate --strict ./integrations/agy/cli` to inspect manifest and hook discovery.
+- **Plugin validation:** Run `agy plugin validate --strict "$(npm root -g)/@eco-infra/agy-cli-emissions-tracker"` (or `./integrations/agy/cli/dist-plugin` in local dev) to inspect manifest and hook discovery.
 
 ## Uninstallation
 
 ```bash
 # Restore previous statusLine (or remove Eco-Infra statusLine)
-node ./integrations/agy/cli/dist/cli.js statusline-uninstall
+agy-eco-infra statusline-uninstall
 
 # Uninstall the Antigravity CLI plugin
 agy plugin uninstall eco-infra-emissions-tracker
+
+# Optionally remove the global npm package
+npm uninstall -g @eco-infra/agy-cli-emissions-tracker
 ```
