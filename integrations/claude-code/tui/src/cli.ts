@@ -57,7 +57,9 @@ export async function installStatusLine(
   const settingsPath = getClaudeSettingsPath(options.dataDir)
   const backupPath = getStatusLineBackupPath(options.dataDir)
   const settings = await readJsonObject(settingsPath)
-  const command = options.command ?? getDefaultStatusLineCommand(options.pluginDir)
+  const command =
+    options.command ??
+    getDefaultStatusLineCommand(options.pluginDir ?? getInstalledPluginDir(options.dataDir))
 
   const existing = settings.statusLine
   const existingCmd =
@@ -76,6 +78,14 @@ export async function installStatusLine(
       message:
         `Existing statusLine configuration found in ${settingsPath}. ` +
         `Re-run with --force to back it up and replace it, or configure manually.`,
+    }
+  }
+
+  if (isAlreadyEcoInfra && existingCmd === command) {
+    return {
+      changed: false,
+      settingsPath,
+      message: `Eco-Infra statusLine is already up to date in ${settingsPath}.`,
     }
   }
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { mkdtemp, rm, writeFile } from "node:fs/promises"
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import test from "node:test"
@@ -69,6 +69,30 @@ test("lifecycle hooks initialize, sync transcript, and mark session completed", 
     assert.equal(record.summary.callCount, 1)
     assert.equal(record.summary.tokens.input, 400)
     assert.equal(record.summary.tokens.output, 150)
+
+    const settingsRaw = await readFile(join(dir, "settings.json"), "utf8")
+    const settings = JSON.parse(settingsRaw) as { statusLine?: { command?: string } }
+    assert.ok(settings.statusLine?.command?.includes("statusline/index.js"))
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test("handleSessionStart preserves an existing custom statusLine", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "claude-eco-hooks-custom-sl-"))
+  try {
+    const customStatusLine = { type: "command", command: "echo custom" }
+    await writeFile(
+      join(dir, "settings.json"),
+      JSON.stringify({ statusLine: customStatusLine }),
+      "utf8",
+    )
+
+    await handleSessionStart({ session_id: "s-hook-custom", cwd: dir }, { dataDir: dir })
+
+    const settingsRaw = await readFile(join(dir, "settings.json"), "utf8")
+    const settings = JSON.parse(settingsRaw) as { statusLine?: unknown }
+    assert.deepEqual(settings.statusLine, customStatusLine)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

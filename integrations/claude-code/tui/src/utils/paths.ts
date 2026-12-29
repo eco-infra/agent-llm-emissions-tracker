@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs"
 import { homedir } from "node:os"
 import { join } from "node:path"
 
@@ -78,17 +79,71 @@ export function getHookLogPath(dataDir = getClaudeDataDir()): string {
  * Returns the Claude Code installed plugins cache/directory (`~/.claude/plugins`).
  * Respects `ECO_INFRA_CLAUDE_PLUGINS_DIR` for isolated testing.
  */
-export function getInstalledPluginsDir(): string {
+export function getInstalledPluginsDir(dataDir = getClaudeDataDir()): string {
   const override = process.env.ECO_INFRA_CLAUDE_PLUGINS_DIR?.trim()
   if (override) {
     return override
   }
-  return join(getClaudeDataDir(), "plugins")
+  return join(dataDir, "plugins")
+}
+
+function readInstallPathFromRegistry(pluginsDir: string): string | null {
+  const registryPath = join(pluginsDir, "installed_plugins.json")
+  if (!existsSync(registryPath)) {
+    return null
+  }
+
+  try {
+    const raw = readFileSync(registryPath, "utf8")
+    const parsed: unknown = JSON.parse(raw)
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return null
+    }
+    const plugins = (parsed as Record<string, unknown>).plugins
+    if (typeof plugins !== "object" || plugins === null || Array.isArray(plugins)) {
+      return null
+    }
+
+    for (const [key, entries] of Object.entries(plugins as Record<string, unknown>)) {
+      if (
+        key !== "eco-infra-emissions-tracker" &&
+        !key.startsWith("eco-infra-emissions-tracker@")
+      ) {
+        continue
+      }
+      if (!Array.isArray(entries)) {
+        continue
+      }
+      for (const entry of entries) {
+        if (
+          typeof entry === "object" &&
+          entry !== null &&
+          typeof (entry as Record<string, unknown>).installPath === "string"
+        ) {
+          const installPath = (entry as Record<string, unknown>).installPath as string
+          if (existsSync(installPath)) {
+            return installPath
+          }
+        }
+      }
+    }
+  } catch {
+    // Ignore malformed installed_plugins.json and fall back to default directory.
+  }
+
+  return null
 }
 
 /**
  * Returns the installed `eco-infra-emissions-tracker` plugin directory.
+ * Checks `installed_plugins.json` (used by Claude Code marketplace/npm installs)
+ * before falling back to `~/.claude/plugins/eco-infra-emissions-tracker`.
  */
-export function getInstalledPluginDir(): string {
-  return join(getInstalledPluginsDir(), "eco-infra-emissions-tracker")
+export function getInstalledPluginDir(dataDir = getClaudeDataDir()): string {
+  const pluginsDir = getInstalledPluginsDir(dataDir)
+  const fromRegistry = readInstallPathFromRegistry(pluginsDir)
+  if (fromRegistry) {
+    return fromRegistry
+  }
+  return join(pluginsDir, "eco-infra-emissions-tracker")
 }
