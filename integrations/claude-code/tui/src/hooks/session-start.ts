@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { pathToFileURL } from "node:url"
-import { installStatusLine } from "../cli.js"
+import { installStatusLine } from "../statusline/installer.js"
 import { loadConfig } from "../config/schema.js"
 import { ClaudeSessionStore } from "../tracking/session-store.js"
 import { runHookCli, type ClaudeHookInput } from "./common.js"
