@@ -14,37 +14,44 @@ Tested against `agy` CLI `1.6.5` plugin validation (`agy plugin validate --stric
 
 ## Installation
 
-### 1. Build and package the self-contained plugin
+### Via npm
+
+Install `@eco-infra/agy-cli-emissions-tracker` globally, register the plugin with Antigravity CLI, and enable the status line:
+
+```bash
+npm install -g @eco-infra/agy-cli-emissions-tracker
+agy plugin install "$(npm root -g)/@eco-infra/agy-cli-emissions-tracker"
+agy-eco-infra statusline-install
+agy-eco-infra doctor
+```
+
+### Local Development (Monorepo)
 
 In a `pnpm` workspace, `integrations/agy/cli/node_modules` contains symlinks into the root `.pnpm` store. `pnpm --filter @eco-infra/agy-cli-emissions-tracker package` bundles `@eco-infra/light-llm-emissions-calculation-engine` and its data registries into standalone ESM files with `esbuild` and emits a clean, symlink-free plugin directory at `integrations/agy/cli/dist-plugin`:
 
 ```bash
 pnpm install
 pnpm --filter @eco-infra/agy-cli-emissions-tracker package
-```
-
-### 2. Validate and install the Antigravity CLI plugin
-
-```bash
 agy plugin validate --strict ./integrations/agy/cli/dist-plugin
 agy plugin install ./integrations/agy/cli/dist-plugin
 agy plugin list
 ```
 
-### 3. Enable the live status line
+Then enable the status line and verify the installation:
+
+```bash
+node ~/.gemini/config/plugins/eco-infra-emissions-tracker/dist/cli.js statusline-install
+node ~/.gemini/config/plugins/eco-infra-emissions-tracker/dist/cli.js doctor
+```
+
+### Status Line Setup Details
 
 Antigravity CLI configures its status line in `~/.gemini/antigravity-cli/settings.json` rather than activating it automatically on plugin install.
 
-Use the safe installer helper (which preserves existing settings and refuses to overwrite an existing `statusLine` unless `--force` is passed):
+`statusline-install` preserves existing settings, points to the installed plugin's `dist/statusline/index.js`, and refuses to overwrite an existing `statusLine` unless `--force` is passed (backing up the previous `statusLine` first):
 
 ```bash
-node ./integrations/agy/cli/dist/cli.js statusline-install
-```
-
-If you already have a custom `statusLine` and want to back it up and replace it:
-
-```bash
-node ./integrations/agy/cli/dist/cli.js statusline-install --force
+agy-eco-infra statusline-install --force
 ```
 
 #### Manual configuration (`~/.gemini/antigravity-cli/settings.json`)
@@ -53,7 +60,7 @@ node ./integrations/agy/cli/dist/cli.js statusline-install --force
 {
   "statusLine": {
     "type": "command",
-    "command": "node \"/absolute/path/to/integrations/agy/cli/dist/statusline/index.js\"",
+    "command": "node \"~/.gemini/config/plugins/eco-infra-emissions-tracker/dist/statusline/index.js\"",
     "stack_with_default": true
   }
 }
