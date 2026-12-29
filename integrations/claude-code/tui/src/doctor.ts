@@ -28,9 +28,9 @@ export interface DoctorOptions {
   dataDir?: string
 }
 
-async function isExecutable(filePath: string): Promise<boolean> {
+async function isReadable(filePath: string): Promise<boolean> {
   try {
-    await access(filePath, constants.R_OK | constants.X_OK)
+    await access(filePath, constants.R_OK)
     return true
   } catch {
     return false
@@ -117,7 +117,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorRepo
   ]
   const missingHookFiles: string[] = []
   for (const rel of hookFiles) {
-    if (!(await isExecutable(resolve(pluginDir, rel)))) {
+    if (!(await isReadable(resolve(pluginDir, rel)))) {
       missingHookFiles.push(rel)
     }
   }
@@ -136,7 +136,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorRepo
 
   // 5. Status-line executable availability
   const statuslinePath = resolve(pluginDir, "dist", "statusline", "index.js")
-  const statuslineExecOk = await isExecutable(statuslinePath)
+  const statuslineExecOk = await isReadable(statuslinePath)
   checks.push({
     name: "Status-line executable",
     ok: statuslineExecOk,
